@@ -63,6 +63,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: geopkfit-${{ github.run_number }}
+          name: musicalarm-${{ github.run_number }}
           path: dist/
           if-no-files-found: error
