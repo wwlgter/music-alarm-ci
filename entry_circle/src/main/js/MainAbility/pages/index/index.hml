@@ -77,6 +77,13 @@
       <text class="author">wwlgter</text>
       <text class="ver">音乐闹钟 1.0</text>
       <text class="ver" style="color: #2c2c2e">{{audioState}}</text>
+      <div class="testBtn" onclick="tapAudioTest">
+        <text class="testT">音频自检</text>
+      </div>
+      <text class="tres">{{r1}}</text>
+      <text class="tres">{{r2}}</text>
+      <text class="tres">{{r3}}</text>
+      <text class="tres">{{r4}}</text>
     </div>
 
   </swiper>

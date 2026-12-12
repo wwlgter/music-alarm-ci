@@ -13,13 +13,12 @@ import storage from '@system.storage';
    ──────────────────────────────────────────────── */
 
 var RINGS = [
-    { key: 'ring1_bell', name: '清脆钟声' },
-    { key: 'ring2_marimba', name: '木琴' },
-    { key: 'ring3_soft', name: '柔和' },
-    { key: 'ring4_alert', name: '急促' }
+    { key: 'song_wake', name: '小丛雨的叫醒服务', sec: 68 },
+    { key: 'ring1_bell', name: '清脆钟声', sec: 12 },
+    { key: 'ring2_marimba', name: '木琴', sec: 12 },
+    { key: 'ring3_soft', name: '柔和', sec: 12 },
+    { key: 'ring4_alert', name: '急促', sec: 12 }
 ];
-
-var RING_SECONDS = 12;      /* 内置每段音乐 12 秒 */
 var CHUNK = 4096;
 var CROWN_STEP = 1.25;
 
@@ -55,7 +54,11 @@ export default {
 
         ringing: false,
         crownVal: 0,
-        audioState: '音频待测'
+        audioState: '音频待测',
+        r1: '',
+        r2: '',
+        r3: '',
+        r4: ''
     },
 
     onInit: function () {
@@ -454,7 +457,7 @@ export default {
                 self.audioState = '已调用 play()';
                 self.queryAudioState();
 
-                var ms = RING_SECONDS * 1000 * self.durFactor;
+                var ms = RINGS[idx].sec * 1000 * self.durFactor;
                 self._ringTimer = setTimeout(function () {
                     self.stopAudio();
                 }, ms);
@@ -462,6 +465,70 @@ export default {
                 self.statusText = '播放失败';
                 self.audioState = '异常: ' + (e && e.message ? e.message : 'unknown');
             }
+        });
+    },
+
+    tapAudioTest: function () {
+        var self = this;
+        this.r1 = '…';
+        this.r2 = '…';
+        this.r3 = '…';
+        this.r4 = '…';
+
+        var cands = [
+            { tag: 'A rawfile', src: 'internal://app/rawfile/audio/song_wake.mp3' },
+            { tag: 'B 复制目录', src: 'internal://app/audio/song_wake.mp3' },
+            { tag: 'C 绝对路径', src: '/resources/rawfile/audio/song_wake.mp3' },
+            { tag: 'D common', src: '/common/audio/song_wake.mp3' }
+        ];
+        var slots = ['r1', 'r2', 'r3', 'r4'];
+
+        function runOne(i) {
+            if (i >= cands.length) {
+                self.stopAudio();
+                return;
+            }
+            var c = cands[i];
+            var slot = slots[i];
+            try {
+                audio.stop();
+            } catch (e0) {}
+            try {
+                audio.src = c.src;
+                audio.loop = false;
+                audio.volume = 1.0;
+                audio.play();
+                self[slot] = c.tag + ' → 已调用';
+            } catch (e) {
+                self[slot] = c.tag + ' → 异常';
+                setTimeout(function () { runOne(i + 1); }, 200);
+                return;
+            }
+            setTimeout(function () {
+                try {
+                    audio.getPlayState({
+                        success: function (d) {
+                            var st = (d && d.state) ? d.state : '?';
+                            var du = (d && d.duration) ? d.duration : 0;
+                            self[slot] = c.tag + ' → ' + st + (du > 0 ? (' ' + du + 's') : '');
+                        },
+                        fail: function (d, code) {
+                            self[slot] = c.tag + ' → 查询失败 ' + code;
+                        }
+                    });
+                } catch (e2) {
+                    self[slot] = c.tag + ' → 查询异常';
+                }
+                setTimeout(function () {
+                    try { audio.stop(); } catch (e3) {}
+                    runOne(i + 1);
+                }, 700);
+            }, 700);
+        }
+
+        /* B 之前先把文件复制过去 */
+        this.prefetchRing(0, function () {
+            runOne(0);
         });
     },
 

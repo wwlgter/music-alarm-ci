@@ -218,3 +218,26 @@
   width: 1px;
   height: 1px;
 }
+
+.testBtn {
+  width: 150px;
+  height: 40px;
+  background-color: #1c1c1e;
+  border-radius: 10px;
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.testT {
+  font-size: 15px;
+  color: #0a84ff;
+}
+
+.tres {
+  font-size: 12px;
+  color: #6e6e73;
+  margin-top: 4px;
+}
