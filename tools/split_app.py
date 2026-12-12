@@ -5,7 +5,7 @@
 若直接签会丢掉另一个形状的版本。
 
 用法：python3 tools/split_app.py <input.app> <out_dir>
-输出：<out_dir>/musicalarm_rect.app / <out_dir>/musicalarm_circle.app
+输出：<out_dir>/mstimer_rect.app / <out_dir>/mstimer_circle.app
 """
 import os
 import sys
@@ -37,7 +37,7 @@ def main():
             label = 'rect'
         else:
             label = f'hap{idx}'
-        dst = os.path.join(out_dir, f'musicalarm_{label}.app')
+        dst = os.path.join(out_dir, f'mstimer_{label}.app')
         with zipfile.ZipFile(dst, 'w', zipfile.ZIP_DEFLATED) as zout:
             ni = zipfile.ZipInfo(info.filename, date_time=info.date_time)
             ni.compress_type = zipfile.ZIP_DEFLATED

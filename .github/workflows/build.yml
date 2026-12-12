@@ -77,6 +77,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: musicalarm-${{ github.run_number }}
+          name: mstimer-${{ github.run_number }}
           path: dist/
           if-no-files-found: error
