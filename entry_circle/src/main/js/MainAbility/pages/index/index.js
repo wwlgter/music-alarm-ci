@@ -54,7 +54,10 @@ export default {
         ringing: false,
         audioOk: false,
         audioState: '音频未启用',
-        crownVal: 0
+        crownVal: 0,
+        d1: '#ffffff',
+        d2: '#3a3a3c',
+        d3: '#3a3a3c'
     },
 
     onInit: function () {
@@ -159,6 +162,13 @@ export default {
 
     onPageChange: function (evt) {
         this.page = (evt && evt.index !== undefined) ? Number(evt.index) : 0;
+        this.paintDots();
+    },
+
+    paintDots: function () {
+        this.d1 = (this.page === 0) ? '#ffffff' : '#3a3a3c';
+        this.d2 = (this.page === 1) ? '#ffffff' : '#3a3a3c';
+        this.d3 = (this.page === 2) ? '#ffffff' : '#3a3a3c';
     },
 
     /* ───── 闹钟时间 ───── */
@@ -365,19 +375,19 @@ export default {
                         var du = (d && d.duration) ? d.duration : 0;
                         if (st === 'playing' || st === 'play' || du > 0) {
                             self.audioOk = true;
-                            self.audioState = '✅ 音频可用 ' + du + 's';
+                            self.audioState = '音频可用 ' + du + 's';
                         } else {
                             self.audioOk = false;
-                            self.audioState = '✕ 无声 state=' + st;
+                            self.audioState = '无声 state=' + st;
                         }
                     },
                     fail: function (d, code) {
                         self.audioOk = false;
-                        self.audioState = '✕ 查询失败 ' + code;
+                        self.audioState = '查询失败 ' + code;
                     }
                 });
             } catch (e2) {
-                self.audioState = '✕ 查询异常';
+                self.audioState = '查询异常';
             }
             setTimeout(function () {
                 try { audio.stop(); } catch (e3) {}

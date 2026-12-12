@@ -28,7 +28,7 @@
         <div class="row">
           <text class="rl">时长</text>
           <slider class="sld" min="1" max="10" value="{{durV}}" onchange="onDur"></slider>
-          <text class="rv2">{{durText}}</text>
+          <text class="rv3">{{durText}}</text>
         </div>
 
         <div class="row">
@@ -54,6 +54,11 @@
 
       <div class="action action2" if="{{armed}}" onclick="tapCancel">
         <text class="actionT2">取消</text>
+      </div>
+      <div class="dots">
+        <div class="dot" style="background-color: {{d1}}"></div>
+        <div class="dot" style="background-color: {{d2}}"></div>
+        <div class="dot" style="background-color: {{d3}}"></div>
       </div>
     </div>
 
@@ -89,6 +94,11 @@
       <div class="action action2" onclick="tapReset">
         <text class="actionT2">重置</text>
       </div>
+      <div class="dots">
+        <div class="dot" style="background-color: {{d1}}"></div>
+        <div class="dot" style="background-color: {{d2}}"></div>
+        <div class="dot" style="background-color: {{d3}}"></div>
+      </div>
     </div>
 
     <!-- ═════════ 作者 ═════════ -->
@@ -97,6 +107,11 @@
       <text class="author">wwlgter</text>
       <text class="ver">音乐闹钟 1.0</text>
       <text class="ver2">{{audioState}}</text>
+      <div class="dots">
+        <div class="dot" style="background-color: {{d1}}"></div>
+        <div class="dot" style="background-color: {{d2}}"></div>
+        <div class="dot" style="background-color: {{d3}}"></div>
+      </div>
     </div>
 
   </swiper>
