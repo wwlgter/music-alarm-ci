@@ -2,7 +2,7 @@
 
   <swiper class="sw" index="{{page}}" onchange="onPageChange">
 
-    <!-- ================= 闹钟 ================= -->
+    <!-- ═════════ 闹钟 ═════════ -->
     <div class="pg">
       <div class="hd">
         <text class="hdT">闹钟</text>
@@ -11,38 +11,53 @@
 
       <div class="clock" if="{{!armed}}">
         <text class="num" style="color: {{hhColor}}" onclick="pickHour">{{hh}}</text>
-        <text class="colon" style="color: {{colonColor}}">:</text>
+        <text class="colon" style="color: {{mmColor}}">:</text>
         <text class="num" style="color: {{mmColor}}" onclick="pickMin">{{mm}}</text>
       </div>
 
-      <div class="ring" if="{{armed}}">
-        <text class="ringT">{{alarmText}}</text>
-        <text class="ringS">到点播放音乐</text>
+      <div class="clock" if="{{armed}}">
+        <text class="armT">{{alarmText}}</text>
       </div>
 
-      <div class="rows" if="{{!armed}}">
+      <div class="panel" if="{{!armed}}">
         <div class="row" onclick="tapRing">
-          <text class="rowL">铃声</text>
-          <text class="rowR">{{ringName}}</text>
+          <text class="rl">铃声</text>
+          <text class="rv">{{ringName}}</text>
         </div>
 
         <div class="row">
-          <text class="rowL">时长</text>
-          <slider class="sld" ref="dur" min="1" max="10" value="{{durV}}" onchange="onDur"></slider>
-          <text class="rowR2">{{durText}}</text>
+          <text class="rl">时长</text>
+          <slider class="sld" min="1" max="10" value="{{durV}}" onchange="onDur"></slider>
+          <text class="rv2">{{durText}}</text>
         </div>
 
-        <div class="go" onclick="tapArm">
-          <text class="goT">启动闹钟</text>
+        <div class="row">
+          <text class="rl">音量</text>
+          <div class="step" onclick="tapVolDown">
+            <text class="stepT">−</text>
+          </div>
+          <text class="rv2">{{volText}}</text>
+          <div class="step" onclick="tapVolUp">
+            <text class="stepT">＋</text>
+          </div>
+        </div>
+
+        <div class="row rowBtn" onclick="tapTest">
+          <text class="rl">试听当前铃声</text>
+          <text class="rv">{{audioState}}</text>
         </div>
       </div>
 
-      <div class="go go2" if="{{armed}}" onclick="tapCancel">
-        <text class="goT">取消</text>
+      <div class="action" if="{{!armed}}" onclick="tapArm">
+        <text class="actionT">启动闹钟</text>
+      </div>
+
+      <div class="action action2" if="{{armed}}" onclick="tapCancel">
+        <text class="actionT2">取消</text>
       </div>
     </div>
 
-    <!-- ================= 计时器 ================= -->
+    <!-- ═════════ 计时器 ═════════ -->
     <div class="pg">
       <div class="hd">
         <text class="hdT">计时器</text>
@@ -50,54 +65,52 @@
       </div>
 
       <div class="clock">
-        <text class="num big" style="color: {{tmColor}}" onclick="pickTimerMin">{{tmm}}</text>
-        <text class="colon">:</text>
-        <text class="num big" style="color: {{tsColor}}">{{tss}}</text>
+        <text class="num" style="color: {{tmColor}}" onclick="tapTimer">{{tmm}}</text>
+        <text class="colon" style="color: {{tsColor}}">:</text>
+        <text class="num" style="color: {{tsColor}}">{{tss}}</text>
       </div>
 
-      <div class="rows">
+      <div class="panel">
         <div class="row" onclick="tapRing">
-          <text class="rowL">铃声</text>
-          <text class="rowR">{{ringName}}</text>
+          <text class="rl">铃声</text>
+          <text class="rv">{{ringName}}</text>
         </div>
 
-        <div class="go" onclick="tapTimer">
-          <text class="goT">{{timerBtn}}</text>
+        <div class="row rowBtn" onclick="tapTest">
+          <text class="rl">试听当前铃声</text>
+          <text class="rv">{{audioState}}</text>
         </div>
+      </div>
 
-        <div class="go go2" onclick="tapReset">
-          <text class="goT">重置</text>
-        </div>
+      <div class="action" onclick="tapTimer">
+        <text class="actionT">{{timerBtn}}</text>
+      </div>
+
+      <div class="action action2" onclick="tapReset">
+        <text class="actionT2">重置</text>
       </div>
     </div>
 
-    <!-- ================= 作者 ================= -->
+    <!-- ═════════ 作者 ═════════ -->
     <div class="pg pgAuthor">
       <text class="authorL">作者</text>
       <text class="author">wwlgter</text>
       <text class="ver">音乐闹钟 1.0</text>
-      <text class="ver" style="color: #2c2c2e">{{audioState}}</text>
-      <div class="testBtn" onclick="tapAudioTest">
-        <text class="testT">音频自检</text>
-      </div>
-      <text class="tres">{{r1}}</text>
-      <text class="tres">{{r2}}</text>
-      <text class="tres">{{r3}}</text>
-      <text class="tres">{{r4}}</text>
+      <text class="ver2">{{audioState}}</text>
     </div>
 
   </swiper>
 
-  <!-- 响铃浮层 -->
+  <!-- ═════════ 响铃 ═════════ -->
   <div class="ringMask" if="{{ringing}}">
-    <text class="ringBig">时间到</text>
-    <text class="ringName">{{ringName}}</text>
+    <text class="ringL">时间到</text>
+    <text class="ringT">{{alarmText}}</text>
+    <text class="ringN">{{ringName}}</text>
     <div class="stopBtn" onclick="tapStop">
       <text class="stopT">停止</text>
     </div>
   </div>
 
-  <!-- 表冠：1x1 隐藏 slider -->
   <slider class="crown" ref="crown" min="-9999" max="9999" value="{{crownVal}}" onchange="onCrown"
           style="background-color: #000000"></slider>
 
