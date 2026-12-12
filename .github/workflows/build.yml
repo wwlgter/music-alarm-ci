@@ -43,6 +43,20 @@ jobs:
       - name: Split dual-module app into single-HAP apps
         run: python3 tools/split_app.py build/outputs/default/*.app split
 
+      - name: Export unsigned apps (for auto-sign by others)
+        run: |
+          mkdir -p dist
+          for app in split/*.app; do
+            base=$(basename "$app" .app)
+            cp "$app" "dist/${base}_unsigned.app"
+            cd dist
+            zip -q "${base}_unsigned.app.zip" "${base}_unsigned.app"
+            rm -f "${base}_unsigned.app"
+            cd -
+            echo "unsigned: ${base}_unsigned.app.zip"
+          done
+          ls -la dist/
+
       - name: Sign (needs certs/app.p7b)
         run: |
           mkdir -p dist
