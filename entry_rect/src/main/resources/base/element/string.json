@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "音乐闹钟"
+    },
+    {
+      "name": "MainAbility_label",
+      "value": "音乐闹钟"
+    },
+    {
+      "name": "MainAbility_desc",
+      "value": "定时播放音乐的闹钟与计时器"
+    }
+  ]
+}

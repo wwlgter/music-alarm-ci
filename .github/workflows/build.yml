@@ -1,0 +1,68 @@
+name: build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install system deps
+        run: sudo apt-get update && sudo apt-get install -y libgl1-mesa-dev
+
+      # CLT 6.1.1.280：与 modelVersion 6.1.1 / faMode 工程匹配，勿随手升新版
+      - name: Setup HarmonyOS Command Line Tools
+        uses: ErBWs/setup-ohos@v2
+        with:
+          version: 6.1.1.280
+          cache: true
+
+      - name: Ensure toolchain on PATH
+        run: |
+          for p in "$HOME/ohos-sdk/command-line-tools/bin" "$HOME/ohos-sdk/command-line-tools/tool/node/bin"; do
+            if [ -d "$p" ]; then echo "$p" >> "$GITHUB_PATH"; fi
+          done
+          if [ -d "$HOME/ohos-sdk/command-line-tools/sdk" ]; then
+            echo "HOS_SDK_HOME=$HOME/ohos-sdk/command-line-tools/sdk" >> "$GITHUB_ENV"
+          fi
+          command -v hvigorw || true
+          command -v ohpm || true
+
+      - name: Install dependencies
+        run: ohpm install --all
+
+      - name: Build unsigned App (contains rect + circle HAPs)
+        run: hvigorw assembleApp --mode project -p product=default -p buildMode=debug --no-daemon --accept-license
+
+      - name: Sanitize packed config.json (Lite schema)
+        run: python3 scripts/clean_config_in_app.py build/outputs/default/*.app
+
+      - name: Split dual-module app into single-HAP apps
+        run: python3 tools/split_app.py build/outputs/default/*.app split
+
+      - name: Sign (needs certs/app.p7b)
+        run: |
+          mkdir -p dist
+          if [ -f certs/app.p7b ]; then
+            cp -r tools/sign /tmp/sign && cd /tmp/sign
+            npm install --no-audit --no-fund
+            cd -
+            for app in split/*.app; do
+              base=$(basename "$app" .app)
+              echo "Signing $base"
+              FORCE_P7B_BUNDLE=1 node /tmp/sign/sign-app-to-hap.js "$app" certs/app.p7b "dist/${base}.hap"
+            done
+          else
+            echo "certs/app.p7b 不存在 → 交付未签名 .app（手表无法安装）"
+            cp split/*.app dist/ 2>/dev/null || true
+          fi
+          ls -la dist/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geopkfit-${{ github.run_number }}
+          path: dist/
+          if-no-files-found: error

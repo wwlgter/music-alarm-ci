@@ -1,0 +1,16 @@
+# 构建产物
+build/
+dist/
+split/
+*.app
+*.hap
+node_modules/
+__pycache__/
+*.pyc
+.hvigor/
+oh_modules/
+local.properties
+
+# 私有签名材料（.p7b 例外，CI 需要）
+*.p12
+*.key

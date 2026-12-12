@@ -1,0 +1,8 @@
+{
+  "modelVersion": "6.1.1",
+  "name": "geopkfit",
+  "version": "1.0.0",
+  "description": "高考地理双人PK · HarmonyOS Lite Wearable",
+  "dependencies": {},
+  "devDependencies": { "@ohos/hypium": "1.0.25" }
+}
