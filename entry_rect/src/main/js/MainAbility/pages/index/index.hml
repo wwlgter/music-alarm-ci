@@ -76,6 +76,7 @@
       <text class="authorL">作者</text>
       <text class="author">wwlgter</text>
       <text class="ver">音乐闹钟 1.0</text>
+      <text class="ver" style="color: #2c2c2e">{{audioState}}</text>
     </div>
 
   </swiper>

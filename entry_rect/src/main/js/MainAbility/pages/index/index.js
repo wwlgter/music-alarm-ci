@@ -54,7 +54,8 @@ export default {
         timerState: '未开始',
 
         ringing: false,
-        crownVal: 0
+        crownVal: 0,
+        audioState: '音频待测'
     },
 
     onInit: function () {
@@ -450,6 +451,8 @@ export default {
                 audio.loop = true;
                 audio.volume = 1.0;
                 audio.play();
+                self.audioState = '已调用 play()';
+                self.queryAudioState();
 
                 var ms = RING_SECONDS * 1000 * self.durFactor;
                 self._ringTimer = setTimeout(function () {
@@ -457,8 +460,26 @@ export default {
                 }, ms);
             } catch (e) {
                 self.statusText = '播放失败';
+                self.audioState = '异常: ' + (e && e.message ? e.message : 'unknown');
             }
         });
+    },
+
+    queryAudioState: function () {
+        var self = this;
+        try {
+            audio.getPlayState({
+                success: function (d) {
+                    self.audioState = 'state=' + (d && d.state ? d.state : '?')
+                        + ' 时长=' + (d && d.duration ? d.duration : '?');
+                },
+                fail: function (d, code) {
+                    self.audioState = 'getPlayState 失败 code=' + code;
+                }
+            });
+        } catch (e) {
+            self.audioState = 'getPlayState 异常';
+        }
     },
 
     stopAudio: function () {
