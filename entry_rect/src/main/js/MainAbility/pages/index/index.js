@@ -618,12 +618,12 @@ export default {
                                 self.audioState = '音频可用 ' + du + 's';
                             } else {
                                 self.audioOk = false;
-                                self.audioState = '无声 ' + note + ' state=' + st;
+                                self.audioState = '系统不允许播放';
                             }
                         },
                         fail: function (d, code) {
                             self.audioOk = false;
-                            self.audioState = '查询失败 ' + code;
+                            self.audioState = '系统不允许播放';
                         }
                     });
                 } catch (e2) { self.audioState = '查询异常'; }
@@ -641,8 +641,24 @@ export default {
         if (this._vibTimer) { clearInterval(this._vibTimer); this._vibTimer = null; }
         if (!on) { return; }
         var self = this;
-        this.vibOnce();
-        this._vibTimer = setInterval(function () { self.vibOnce(); }, 900);
+        this.vibStrong();
+        this._vibTimer = setInterval(function () { self.vibStrong(); }, 1000);
+    },
+
+    /* 响铃用长震动，比软震动更容易叫醒 */
+    vibStrong: function () {
+        var done = false;
+        try {
+            device.vibrate({
+                mode: 'long',
+                type: 'normal',
+                success: function () { done = true; },
+                fail: function () { done = true; }
+            });
+        } catch (e) {}
+        if (!done) {
+            try { device.vibrate({ type: 'normal', success: function () {}, fail: function () {} }); } catch (e2) {}
+        }
     },
 
     vibOnce: function () {
