@@ -16,12 +16,13 @@
   flex-direction: column;
   align-items: center;
   background-color: #000000;
+  padding-top: 16px;
 }
 
-/* ── 顶栏 ── */
+/* ── 顶栏（避让 R 角：更窄 + 更靠下）── */
 .hd {
-  width: 86%;
-  height: 54px;
+  width: 82%;
+  height: 50px;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -29,19 +30,19 @@
 }
 
 .hdT {
-  font-size: 22px;
+  font-size: 26px;
   color: #ffffff;
 }
 
 .hdS {
-  font-size: 13px;
-  color: #48484a;
+  font-size: 15px;
+  color: #8e8e93;
 }
 
 /* ── 大数字 ── */
 .clock {
   width: 100%;
-  height: 112px;
+  height: 104px;
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -49,82 +50,92 @@
 }
 
 .num {
-  font-size: 60px;
+  font-size: 66px;
   color: #ffffff;
 }
 
 .colon {
-  font-size: 52px;
+  font-size: 56px;
   color: #ffffff;
   margin-left: 6px;
   margin-right: 6px;
 }
 
 .armT {
-  font-size: 50px;
+  font-size: 56px;
   color: #0a84ff;
 }
 
-/* ── 行卡片 ── */
+/* ── 行卡片：高度必须写死，否则整块塌成 0 ── */
 .panel {
-  width: 86%;
+  width: 84%;
   display: flex;
   flex-direction: column;
 }
 
+.panelAlarm {
+  height: 198px;
+}
+
+.panelTimer {
+  height: 132px;
+}
+
+.panelAuthor {
+  height: 66px;
+  margin-top: 26px;
+  margin-bottom: 18px;
+}
+
 .row {
   width: 100%;
-  height: 50px;
+  height: 56px;
   background-color: #1c1c1e;
-  border-radius: 20px;
-  margin-bottom: 8px;
+  border-radius: 22px;
+  margin-bottom: 10px;
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
 }
 
-.rowBtn {
-  justify-content: space-between;
-}
-
 .rl {
-  font-size: 16px;
-  color: #8e8e93;
-  margin-left: 16px;
+  font-size: 19px;
+  color: #a1a1a6;
+  margin-left: 18px;
 }
 
 .rv {
-  font-size: 16px;
+  font-size: 19px;
   color: #0a84ff;
-  margin-right: 16px;
+  margin-right: 18px;
 }
 
 .rv2 {
-  width: 46px;
-  font-size: 15px;
-  color: #8e8e93;
+  width: 52px;
+  font-size: 17px;
+  color: #a1a1a6;
   text-align: center;
 }
 
 .rv3 {
-  width: 44px;
-  font-size: 15px;
-  color: #8e8e93;
+  width: 52px;
+  font-size: 17px;
+  color: #a1a1a6;
   text-align: right;
-  margin-right: 16px;
+  margin-right: 18px;
 }
 
 .sld {
-  width: 92px;
+  width: 84px;
 }
 
 /* 音量加减 */
 .step {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   background-color: #2c2c2e;
-  border-radius: 16px;
+  border-radius: 17px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -132,17 +143,17 @@
 }
 
 .stepT {
-  font-size: 18px;
+  font-size: 20px;
   color: #ffffff;
 }
 
 /* ── 主按钮 ── */
 .action {
-  width: 86%;
-  height: 54px;
+  width: 84%;
+  height: 56px;
   background-color: #0a84ff;
-  border-radius: 27px;
-  margin-top: 6px;
+  border-radius: 28px;
+  margin-top: 8px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -150,55 +161,70 @@
 }
 
 .actionT {
-  font-size: 19px;
+  font-size: 21px;
   color: #ffffff;
 }
 
 .action2 {
   background-color: #1c1c1e;
-  height: 48px;
-  border-radius: 24px;
-  margin-top: 8px;
+  height: 50px;
+  border-radius: 25px;
+  margin-top: 10px;
 }
 
 .actionT2 {
-  font-size: 17px;
-  color: #8e8e93;
+  font-size: 19px;
+  color: #a1a1a6;
 }
 
 /* ── 作者页 ── */
 .pgAuthor {
-  justify-content: center;
+  justify-content: flex-start;
+  padding-top: 78px;
 }
 
 .authorL {
-  font-size: 14px;
-  color: #48484a;
+  font-size: 16px;
+  color: #8e8e93;
 }
 
 .author {
-  font-size: 22px;
+  font-size: 26px;
   color: #ffffff;
   margin-top: 6px;
 }
 
 .ver {
-  font-size: 12px;
-  color: #2c2c2e;
-  margin-top: 10px;
-}
-
-.panelAuthor {
-  margin-top: 22px;
-  margin-bottom: 14px;
+  font-size: 14px;
+  color: #6e6e73;
+  margin-top: 12px;
 }
 
 .ver2 {
-  width: 88%;
-  font-size: 12px;
-  color: #48484a;
+  width: 84%;
+  font-size: 14px;
+  color: #8e8e93;
   text-align: center;
-  margin-top: 6px;
+  margin-top: 4px;
+}
+
+/* ── 页码圆点 ── */
+.dots {
+  width: 100%;
+  height: 20px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 4px;
+  margin-left: 5px;
+  margin-right: 5px;
 }
 
 /* ── 响铃浮层 ── */
@@ -213,28 +239,28 @@
 }
 
 .ringL {
-  font-size: 16px;
-  color: #48484a;
+  font-size: 18px;
+  color: #8e8e93;
 }
 
 .ringT {
-  font-size: 60px;
+  font-size: 66px;
   color: #ffffff;
   margin-top: 2px;
 }
 
 .ringN {
-  font-size: 16px;
+  font-size: 19px;
   color: #0a84ff;
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
 .stopBtn {
-  width: 168px;
-  height: 52px;
+  width: 180px;
+  height: 56px;
   background-color: #ff453a;
-  border-radius: 26px;
-  margin-top: 26px;
+  border-radius: 28px;
+  margin-top: 28px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -242,7 +268,7 @@
 }
 
 .stopT {
-  font-size: 19px;
+  font-size: 21px;
   color: #ffffff;
 }
 
@@ -250,22 +276,4 @@
 .crown {
   width: 1px;
   height: 1px;
-}
-
-/* 页码圆点 */
-.dots {
-  width: 100%;
-  height: 18px;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-}
-
-.dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 3px;
-  margin-left: 4px;
-  margin-right: 4px;
 }

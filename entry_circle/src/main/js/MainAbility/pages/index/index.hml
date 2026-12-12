@@ -19,7 +19,7 @@
         <text class="armT">{{alarmText}}</text>
       </div>
 
-      <div class="panel" if="{{!armed}}">
+      <div class="panel panelAlarm" if="{{!armed}}">
         <div class="row" onclick="tapRing">
           <text class="rl">铃声</text>
           <text class="rv">{{ringName}}</text>
@@ -69,7 +69,7 @@
         <text class="num" style="color: {{tsColor}}">{{tss}}</text>
       </div>
 
-      <div class="panel">
+      <div class="panel panelTimer">
         <div class="row" onclick="tapRing">
           <text class="rl">铃声</text>
           <text class="rv">{{ringName}}</text>
