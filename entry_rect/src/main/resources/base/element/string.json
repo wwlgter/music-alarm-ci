@@ -11,6 +11,10 @@
     {
       "name": "MainAbility_desc",
       "value": "定时播放音乐的闹钟与计时器"
+    },
+    {
+      "name": "reason_audio",
+      "value": "播放闹钟音乐需要音频播放权限"
     }
   ]
 }

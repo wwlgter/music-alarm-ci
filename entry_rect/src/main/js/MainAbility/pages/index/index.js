@@ -529,6 +529,37 @@ export default {
     rawUri: function (idx) { return 'internal://app/rawfile/audio/' + SONGS[idx].key + '.mp3'; },
     musUri: function (idx) { return 'internal://app/music/' + SONGS[idx].key + '.mp3'; },
 
+    /* 写歌单：社区格式 folder/<name> 每行 "文件,?,?,时长;"，再用 cur_playlist 指过去 */
+    writePlaylist: function (done) {
+        var self = this;
+        var lines = '';
+        for (var i = 0; i < SONGS.length; i++) {
+            lines += SONGS[i].key + '.mp3,1,0,' + SONGS[i].sec + ';';
+        }
+        try {
+            file.mkdir({ uri: 'internal://app/folder', recursive: true, success: function(){}, fail: function(){} });
+            file.mkdir({ uri: 'internal://app/music_info', recursive: true, success: function(){}, fail: function(){} });
+        } catch (e0) {}
+
+        try {
+            file.writeText({
+                uri: 'internal://app/folder/album',
+                text: lines,
+                success: function () {
+                    try {
+                        file.writeText({
+                            uri: 'internal://app/cur_playlist',
+                            text: 'album',
+                            success: function () { done(true); },
+                            fail: function () { done(false); }
+                        });
+                    } catch (e2) { done(false); }
+                },
+                fail: function () { done(false); }
+            });
+        } catch (e1) { done(false); }
+    },
+
     /* 用原生 file.copy 把 rawfile 复制到 music 目录（音频服务只认 music） */
     prepare: function (idx, done) {
         var self = this;
@@ -554,7 +585,12 @@ export default {
                             success: function () {
                                 self._prepared = self._prepared || {};
                                 self._prepared[idx] = true;
-                                done(true);
+                                if (self._plDone) { done(true); return; }
+                                self.writePlaylist(function (ok) {
+                                    self._plDone = true;
+                                    self._plOk = ok;
+                                    done(true);
+                                });
                             },
                             fail: function () { done(false); }
                         });
@@ -618,12 +654,12 @@ export default {
                                 self.audioState = '音频可用 ' + du + 's';
                             } else {
                                 self.audioOk = false;
-                                self.audioState = '系统不允许播放';
+                                self.audioState = '系统不允许播放' + (self._plOk ? ' /歌单OK' : ' /歌单失败');
                             }
                         },
                         fail: function (d, code) {
                             self.audioOk = false;
-                            self.audioState = '系统不允许播放';
+                            self.audioState = '系统不允许播放' + (self._plOk ? ' /歌单OK' : ' /歌单失败');
                         }
                     });
                 } catch (e2) { self.audioState = '查询异常'; }

@@ -50,6 +50,18 @@
           "454*454"
         ]
       }
-    }
+    },
+    "reqPermissions": [
+      {
+        "name": "ohos.permission.MODIFY_AUDIO_SETTINGS",
+        "reason": "$string:reason_audio",
+        "usedScene": {
+          "ability": [
+            ".MainAbility"
+          ],
+          "when": "inuse"
+        }
+      }
+    ]
   }
 }
