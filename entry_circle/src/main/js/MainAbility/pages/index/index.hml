@@ -2,17 +2,17 @@
 
   <swiper class="sw" index="{{page}}" onchange="onPageChange">
 
-    <!-- ═════════ 闹钟 ═════════ -->
+    <!-- ═════════════ 闹钟 ═════════════ -->
     <div class="pg">
       <div class="hd">
         <text class="hdT">闹钟</text>
         <text class="hdS">{{statusText}}</text>
       </div>
 
-      <div class="clock" if="{{!armed}}">
-        <text class="num" style="color: {{hhColor}}" onclick="pickHour">{{hh}}</text>
+      <div class="clock" if="{{!armed}}" onclick="tapClock">
+        <text class="num" style="color: {{hhColor}}">{{hh}}</text>
         <text class="colon" style="color: {{mmColor}}">:</text>
-        <text class="num" style="color: {{mmColor}}" onclick="pickMin">{{mm}}</text>
+        <text class="num" style="color: {{mmColor}}">{{mm}}</text>
       </div>
 
       <div class="clock" if="{{armed}}">
@@ -27,18 +27,40 @@
 
         <div class="row">
           <text class="rl">音量</text>
+          <div class="volWrap">
+            <div class="volTrack">
+              <div class="volFill" style="width: {{volPct}}%"></div>
+            </div>
+          </div>
+          <text class="rv3 rvVol">{{volText}}</text>
           <div class="step" onclick="tapVolDown">
             <text class="stepT">−</text>
           </div>
-          <text class="rv2">{{volText}}</text>
-          <div class="step" onclick="tapVolUp">
+          <div class="step step2" onclick="tapVolUp">
             <text class="stepT">＋</text>
           </div>
         </div>
 
-        <div class="row rowBtn" onclick="tapTest">
-          <text class="rl">试听当前铃声</text>
+        <div class="row" onclick="tapTest">
+          <text class="rl">试听</text>
           <text class="rv">{{audioState}}</text>
+        </div>
+      </div>
+
+      <div class="panel panelArmed" if="{{armed}}">
+        <div class="row">
+          <text class="rl">铃声</text>
+          <text class="rv">{{ringName}}</text>
+        </div>
+
+        <div class="row" onclick="tapCancel">
+          <text class="rl">关闭闹钟</text>
+          <text class="rv rvGray">取消</text>
+        </div>
+
+        <div class="row" onclick="tapStandby">
+          <text class="rl">待机</text>
+          <text class="rv">{{standbyText}}</text>
         </div>
       </div>
 
@@ -46,9 +68,6 @@
         <text class="actionT">启动闹钟</text>
       </div>
 
-      <div class="action action2" if="{{armed}}" onclick="tapCancel">
-        <text class="actionT2">取消</text>
-      </div>
       <div class="dots">
         <div class="dot" style="background-color: {{d1}}"></div>
         <div class="dot" style="background-color: {{d2}}"></div>
@@ -56,7 +75,7 @@
       </div>
     </div>
 
-    <!-- ═════════ 计时器 ═════════ -->
+    <!-- ═════════════ 计时器 ═════════════ -->
     <div class="pg">
       <div class="hd">
         <text class="hdT">计时器</text>
@@ -64,20 +83,28 @@
       </div>
 
       <div class="clock">
-        <text class="num" style="color: {{tmColor}}" onclick="tapTimer">{{tmm}}</text>
-        <text class="colon" style="color: {{tsColor}}">:</text>
-        <text class="num" style="color: {{tsColor}}">{{tss}}</text>
+        <text class="num" style="color: {{tmmColor}}">{{tmm}}</text>
+        <text class="colon" style="color: {{tssColor}}">:</text>
+        <text class="num" style="color: {{tssColor}}">{{tss}}</text>
       </div>
 
-      <div class="panel panelTimer">
-        <div class="row" onclick="tapRing">
-          <text class="rl">铃声</text>
-          <text class="rv">{{ringName}}</text>
-        </div>
+      <div class="chips">
+        <div class="chip" style="background-color: {{p0}}" onclick="tapPreset0"><text class="chipT" style="color: {{p0t}}">30秒</text></div>
+        <div class="chip" style="background-color: {{p1}}" onclick="tapPreset1"><text class="chipT" style="color: {{p1t}}">5分</text></div>
+        <div class="chip" style="background-color: {{p2}}" onclick="tapPreset2"><text class="chipT" style="color: {{p2t}}">10分</text></div>
+        <div class="chip" style="background-color: {{p3}}" onclick="tapPreset3"><text class="chipT" style="color: {{p3t}}">15分</text></div>
+      </div>
 
-        <div class="row rowBtn" onclick="tapTest">
-          <text class="rl">试听当前铃声</text>
-          <text class="rv">{{audioState}}</text>
+      <div class="chips">
+        <div class="chip" style="background-color: {{p4}}" onclick="tapPreset4"><text class="chipT" style="color: {{p4t}}">30分</text></div>
+        <div class="chip" style="background-color: {{p5}}" onclick="tapPreset5"><text class="chipT" style="color: {{p5t}}">45分</text></div>
+        <div class="chip" style="background-color: {{p6}}" onclick="tapPreset6"><text class="chipT" style="color: {{p6t}}">1小时</text></div>
+        <div class="chip" style="background-color: {{p7}}" onclick="tapPreset7"><text class="chipT" style="color: {{p7t}}">2小时</text></div>
+      </div>
+
+      <div class="chips chipsWide">
+        <div class="chipWide" onclick="tapCustom">
+          <text class="chipWideT">自定义</text>
         </div>
       </div>
 
@@ -88,21 +115,16 @@
       <div class="action action2" onclick="tapReset">
         <text class="actionT2">重置</text>
       </div>
-      <div class="dots">
-        <div class="dot" style="background-color: {{d1}}"></div>
-        <div class="dot" style="background-color: {{d2}}"></div>
-        <div class="dot" style="background-color: {{d3}}"></div>
-      </div>
     </div>
 
-    <!-- ═════════ 作者 ═════════ -->
+    <!-- ═════════════ 作者 ═════════════ -->
     <div class="pg pgAuthor">
       <text class="authorL">作者</text>
       <text class="author">wwlgter</text>
-      <text class="ver">音乐闹钟 1.0</text>
+      <text class="ver">音乐闹钟 2.0</text>
 
       <div class="panel panelAuthor">
-        <div class="row">
+        <div class="row rowSlider">
           <text class="rl">音乐时长</text>
           <slider class="sld" min="1" max="10" value="{{durV}}" onchange="onDur"></slider>
           <text class="rv3">{{durText}}</text>
@@ -110,6 +132,7 @@
       </div>
 
       <text class="ver2">{{audioState}}</text>
+
       <div class="dots">
         <div class="dot" style="background-color: {{d1}}"></div>
         <div class="dot" style="background-color: {{d2}}"></div>
@@ -119,11 +142,44 @@
 
   </swiper>
 
-  <!-- ═════════ 响铃 ═════════ -->
-  <div class="ringMask" if="{{ringing}}">
+  <!-- ═════════════ 编辑闹钟时间 ═════════════ -->
+  <div class="mask" if="{{vEA}}">
+    <text class="edL">设置时间</text>
+
+    <div class="edClock">
+      <text class="edNum" style="color: {{ehColor}}" onclick="pickEUHour">{{ehh}}</text>
+      <text class="edColon">:</text>
+      <text class="edNum" style="color: {{emColor}}" onclick="pickEUMin">{{emm}}</text>
+    </div>
+
+    <div class="action" onclick="confirmEditAlarm">
+      <text class="actionT">完成</text>
+    </div>
+  </div>
+
+  <!-- ═════════════ 自定义计时 ═════════════ -->
+  <div class="mask" if="{{vET}}">
+    <text class="edL">自定义计时</text>
+
+    <div class="edClock edClock3">
+      <text class="edNum edNum3" style="color: {{ehColor}}" onclick="pickEUHour">{{eth}}</text>
+      <text class="edColon">:</text>
+      <text class="edNum edNum3" style="color: {{emColor}}" onclick="pickEUMin">{{etm}}</text>
+      <text class="edColon">:</text>
+      <text class="edNum edNum3" style="color: {{esColor}}" onclick="pickEUSec">{{ets}}</text>
+    </div>
+
+    <div class="action" onclick="confirmEditTimer">
+      <text class="actionT">完成</text>
+    </div>
+  </div>
+
+  <!-- ═════════════ 响铃 ═════════════ -->
+  <div class="mask" if="{{ringing}}">
     <text class="ringL">时间到</text>
     <text class="ringT">{{alarmText}}</text>
     <text class="ringN">{{ringName}}</text>
+
     <div class="stopBtn" onclick="tapStop">
       <text class="stopT">停止</text>
     </div>

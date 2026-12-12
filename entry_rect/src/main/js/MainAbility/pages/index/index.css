@@ -19,7 +19,7 @@
   padding-top: 16px;
 }
 
-/* ── 顶栏（避让 R 角：更窄 + 更靠下）── */
+/* ── 顶栏 ── */
 .hd {
   width: 82%;
   height: 50px;
@@ -42,7 +42,7 @@
 /* ── 大数字 ── */
 .clock {
   width: 100%;
-  height: 104px;
+  height: 96px;
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -50,12 +50,12 @@
 }
 
 .num {
-  font-size: 66px;
+  font-size: 64px;
   color: #ffffff;
 }
 
 .colon {
-  font-size: 56px;
+  font-size: 54px;
   color: #ffffff;
   margin-left: 6px;
   margin-right: 6px;
@@ -66,7 +66,7 @@
   color: #0a84ff;
 }
 
-/* ── 行卡片：高度必须写死，否则整块塌成 0 ── */
+/* ── 行卡片（高度必须写死）── */
 .panel {
   width: 84%;
   display: flex;
@@ -77,14 +77,14 @@
   height: 198px;
 }
 
-.panelTimer {
-  height: 132px;
+.panelArmed {
+  height: 198px;
 }
 
 .panelAuthor {
   height: 66px;
-  margin-top: 26px;
-  margin-bottom: 18px;
+  margin-top: 24px;
+  margin-bottom: 16px;
 }
 
 .row {
@@ -106,16 +106,19 @@
 }
 
 .rv {
-  font-size: 19px;
+  font-size: 18px;
   color: #0a84ff;
   margin-right: 18px;
 }
 
-.rv2 {
-  width: 52px;
-  font-size: 17px;
-  color: #a1a1a6;
-  text-align: center;
+.rvGray {
+  color: #8e8e93;
+}
+
+.rvVol {
+  width: 44px;
+  margin-right: 8px;
+  text-align: right;
 }
 
 .rv3 {
@@ -130,12 +133,30 @@
   width: 84px;
 }
 
-/* 音量加减 */
+/* ── 音量条 ── */
+.volWrap {
+  width: 92px;
+}
+
+.volTrack {
+  width: 100%;
+  height: 8px;
+  background-color: #2c2c2e;
+  border-radius: 4px;
+}
+
+.volFill {
+  height: 8px;
+  background-color: #0a84ff;
+  border-radius: 4px;
+}
+
 .step {
   width: 34px;
   height: 34px;
   background-color: #2c2c2e;
   border-radius: 17px;
+  margin-right: 10px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -147,13 +168,63 @@
   color: #ffffff;
 }
 
+.step2 {
+  margin-right: 14px;
+}
+
+/* ── 预设胶囊 ── */
+.chips {
+  width: 84%;
+  height: 44px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.chip {
+  width: 23%;
+  height: 44px;
+  background-color: #1c1c1e;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.chipT {
+  font-size: 16px;
+  color: #ffffff;
+}
+
+.chipsWide {
+  height: 44px;
+}
+
+.chipWide {
+  width: 100%;
+  height: 44px;
+  background-color: #1c1c1e;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.chipWideT {
+  font-size: 16px;
+  color: #a1a1a6;
+}
+
 /* ── 主按钮 ── */
 .action {
   width: 84%;
   height: 56px;
   background-color: #0a84ff;
   border-radius: 28px;
-  margin-top: 8px;
+  margin-top: 6px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -180,7 +251,7 @@
 /* ── 作者页 ── */
 .pgAuthor {
   justify-content: flex-start;
-  padding-top: 78px;
+  padding-top: 84px;
 }
 
 .authorL {
@@ -197,7 +268,7 @@
 .ver {
   font-size: 14px;
   color: #6e6e73;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 .ver2 {
@@ -205,10 +276,10 @@
   font-size: 14px;
   color: #8e8e93;
   text-align: center;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
-/* ── 页码圆点 ── */
+/* ── 圆点 ── */
 .dots {
   width: 100%;
   height: 20px;
@@ -227,8 +298,8 @@
   margin-right: 5px;
 }
 
-/* ── 响铃浮层 ── */
-.ringMask {
+/* ── 全屏浮层（编辑 / 响铃）── */
+.mask {
   width: 100%;
   height: 100%;
   background-color: #000000;
@@ -238,15 +309,50 @@
   align-items: center;
 }
 
+.edL {
+  font-size: 17px;
+  color: #8e8e93;
+}
+
+.edClock {
+  width: 100%;
+  height: 120px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.edClock3 {
+  height: 110px;
+}
+
+.edNum {
+  font-size: 62px;
+  color: #ffffff;
+}
+
+.edNum3 {
+  font-size: 46px;
+}
+
+.edColon {
+  font-size: 46px;
+  color: #8e8e93;
+  margin-left: 6px;
+  margin-right: 6px;
+}
+
+/* ── 响铃 ── */
 .ringL {
   font-size: 18px;
   color: #8e8e93;
 }
 
 .ringT {
-  font-size: 66px;
+  font-size: 64px;
   color: #ffffff;
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .ringN {
@@ -260,7 +366,7 @@
   height: 56px;
   background-color: #ff453a;
   border-radius: 28px;
-  margin-top: 28px;
+  margin-top: 26px;
   display: flex;
   flex-direction: column;
   justify-content: center;
