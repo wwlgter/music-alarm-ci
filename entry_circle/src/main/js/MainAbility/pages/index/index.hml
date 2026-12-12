@@ -26,12 +26,6 @@
         </div>
 
         <div class="row">
-          <text class="rl">时长</text>
-          <slider class="sld" min="1" max="10" value="{{durV}}" onchange="onDur"></slider>
-          <text class="rv3">{{durText}}</text>
-        </div>
-
-        <div class="row">
           <text class="rl">音量</text>
           <div class="step" onclick="tapVolDown">
             <text class="stepT">−</text>
@@ -106,6 +100,15 @@
       <text class="authorL">作者</text>
       <text class="author">wwlgter</text>
       <text class="ver">音乐闹钟 1.0</text>
+
+      <div class="panel panelAuthor">
+        <div class="row">
+          <text class="rl">音乐时长</text>
+          <slider class="sld" min="1" max="10" value="{{durV}}" onchange="onDur"></slider>
+          <text class="rv3">{{durText}}</text>
+        </div>
+      </div>
+
       <text class="ver2">{{audioState}}</text>
       <div class="dots">
         <div class="dot" style="background-color: {{d1}}"></div>
